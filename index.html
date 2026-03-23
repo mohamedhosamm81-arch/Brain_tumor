@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor AI | Mohamed Hossam</title>
+    <meta name="description" content="AI-Powered Brain Tumor Classification using Deep Learning and VGG16 CNN">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                    <path d="M12 6v6l4 2"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <span>Brain Tumor AI</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#dataset" class="nav-link">Dataset</a></li>
+                <li><a href="#model" class="nav-link">Model</a></li>
+                <li><a href="#results" class="nav-link">Results</a></li>
+                <li><a href="#team" class="nav-link">Team</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <canvas id="neuralCanvas" class="neural-bg"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">AI-Powered</span>
+                <br>Brain Tumor Classification
+            </h1>
+            <p class="hero-subtitle">
+                Leveraging Deep Learning & Convolutional Neural Networks for accurate, 
+                automated detection and classification of brain tumors from MRI scans.
+            </p>
+            <div class="hero-cta">
+                <a href="#about" class="btn btn-primary">
+                    <span>Explore the Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-mini">
+                    <span class="stat-number" data-target="4">0</span>
+                    <span class="stat-label">Tumor Classes</span>
+                </div>
+                <div class="stat-mini">
+                    <span class="stat-number" data-target="95">0</span>
+                    <span class="stat-suffix">%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-mini">
+                    <span class="stat-number" data-target="16">0</span>
+                    <span class="stat-label">Layers Deep</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Problem Statement Section -->
+    <section id="about" class="problem-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">The Challenge</span>
+                <h2 class="section-title">Why Brain Tumor Detection Matters</h2>
+                <p class="section-description">
+                    Brain tumors are among the most critical medical conditions requiring immediate 
+                    and accurate diagnosis. Traditional manual analysis of MRI scans is time-consuming 
+                    and prone to human error.
+                </p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card glass fade-in">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 12l2 2 4-4"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value" data-target="87">0</span>
+                    <span class="stat-suffix">%</span>
+                        <p class="stat-desc">of CNS tumors are brain tumors</p>
+                    </div>
+                </div>
+                <div class="stat-card glass fade-in">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value" data-target="11700">0</span>
+                    <span class="stat-suffix">+</span>
+                        <p class="stat-desc">people diagnosed yearly in US</p>
+                    </div>
+                </div>
+                <div class="stat-card glass fade-in">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-value" data-target="35">0</span>
+                    <span class="stat-suffix">%</span>
+                        <p class="stat-desc">5-year survival rate average</p>
+                    </div>
+                </div>
+                <div class="stat-card glass fade-in">
+                    <div class="stat-icon warning">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-text">Error-Prone</span>
+                        <p class="stat-desc">Manual diagnosis limitations</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-context glass fade-in">
+                <div class="context-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="context-content">
+                    <h3>The Need for AI in Medical Imaging</h3>
+                    <p>
+                        Early detection and accurate classification of brain tumors are crucial for 
+                        effective treatment planning. Traditional diagnostic methods rely heavily on 
+                        radiologist expertise and manual analysis of MRI scans, which can lead to 
+                        variability in diagnosis. Our AI-powered solution leverages deep learning to 
+                        provide consistent, rapid, and accurate tumor classification, assisting 
+                        healthcare professionals in making informed decisions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section class="objectives-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Objectives</span>
+                <h2 class="section-title">What Our AI Achieves</h2>
+                <p class="section-description">
+                    Our comprehensive solution addresses multiple aspects of brain tumor analysis 
+                    through advanced deep learning techniques.
+                </p>
+            </div>
+
+            <div class="objectives-grid">
+                <div class="objective-card glass fade-in">
+                    <div class="objective-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21l-4.35-4.35"/>
+                            <circle cx="11" cy="11" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="objective-title">Tumor Detection</h3>
+                    <p class="objective-desc">
+                        Accurately identify the presence of tumors from MRI scan images using 
+                        advanced pattern recognition algorithms.
+                    </p>
+                </div>
+
+                <div class="objective-card glass fade-in">
+                    <div class="objective-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                            <circle cx="12" cy="12" r="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="objective-title">Tumor Classification</h3>
+                    <p class="objective-desc">
+                        Classify detected tumors into four categories: Glioma, Meningioma, 
+                        No Tumor, and Pituitary with high confidence scores.
+                    </p>
+                </div>
+
+                <div class="objective-card glass fade-in">
+                    <div class="objective-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M4 9h16"/>
+                            <path d="M9 4v16"/>
+                            <path d="M14 4v16"/>
+                            <circle cx="11.5" cy="11.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="objective-title">Tumor Segmentation</h3>
+                    <p class="objective-desc">
+                        Precisely segregate and outline tumor regions from surrounding 
+                        healthy brain tissue for detailed analysis.
+                    </p>
+                </div>
+
+                <div class="objective-card glass fade-in">
+                    <div class="objective-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
+                            <path d="M12 2a10 10 0 0 1 10 10"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 9V5"/>
+                            <path d="M15 12h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="objective-title">Movement Tracking</h3>
+                    <p class="objective-desc">
+                        Monitor and detect positional changes of tumors over time, 
+                        enabling effective treatment progress assessment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dataset Section -->
+    <section id="dataset" class="dataset-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Dataset</span>
+                <h2 class="section-title">Training Data Overview</h2>
+                <p class="section-description">
+                    Our model is trained on a comprehensive dataset of brain MRI images, 
+                    carefully curated and categorized for optimal learning.
+                </p>
+            </div>
+
+            <div class="dataset-info glass fade-in">
+                <div class="dataset-source">
+                    <h3>Brain Tumor Classification Dataset</h3>
+                    <p class="dataset-source-text">
+                        Source: <a href="https://github.com/sartajbhuvaji/Brain-Tumor-Classification-Dataset" 
+                        target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                    </p>
+                </div>
+                <div class="dataset-splits">
+                    <div class="split-item">
+                        <span class="split-label">Training Set</span>
+                        <span class="split-value">2,870 Images</span>
+                    </div>
+                    <div class="split-divider"></div>
+                    <div class="split-item">
+                        <span class="split-label">Testing Set</span>
+                        <span class="split-value">394 Images</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dataset-categories">
+                <div class="category-card glass fade-in" data-category="glioma">
+                    <div class="category-image">
+                        <div class="image-placeholder glioma-bg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 9V5"/>
+                                <path d="M15 12h4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h4>Glioma Tumor</h4>
+                        <p>Most common malignant brain tumor originating from glial cells</p>
+                        <span class="category-badge">Class 1</span>
+                    </div>
+                </div>
+
+                <div class="category-card glass fade-in" data-category="meningioma">
+                    <div class="category-image">
+                        <div class="image-placeholder meningioma-bg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 12h8"/>
+                                <path d="M12 8v8"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h4>Meningioma Tumor</h4>
+                        <p>Typically benign tumor arising from the meninges</p>
+                        <span class="category-badge">Class 2</span>
+                    </div>
+                </div>
+
+                <div class="category-card glass fade-in" data-category="notumor">
+                    <div class="category-image">
+                        <div class="image-placeholder notumor-bg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 12l3 3 5-6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h4>No Tumor</h4>
+                        <p>Healthy brain MRI scans without any tumor presence</p>
+                        <span class="category-badge">Class 3</span>
+                    </div>
+                </div>
+
+                <div class="category-card glass fade-in" data-category="pituitary">
+                    <div class="category-image">
+                        <div class="image-placeholder pituitary-bg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <ellipse cx="12" cy="12" rx="3" ry="5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-info">
+                        <h4>Pituitary Tumor</h4>
+                        <p>Abnormal growth in the pituitary gland at the base of the brain</p>
+                        <span class="category-badge">Class 4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Section -->
+    <section id="model" class="model-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Technology</span>
+                <h2 class="section-title">Model Architecture</h2>
+                <p class="section-description">
+                    Our deep learning pipeline utilizes transfer learning with VGG16 
+                    to achieve state-of-the-art classification performance.
+                </p>
+            </div>
+
+            <div class="model-pipeline fade-in">
+                <div class="pipeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="M21 15l-5-5L5 21"/>
+                        </svg>
+                    </div>
+                    <h4>MRI Input</h4>
+                    <p>Raw MRI scan image</p>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M4 9h16"/>
+                            <path d="M9 4v16"/>
+                            <circle cx="11.5" cy="11.5" r="2.5"/>
+                        </svg>
+                    </div>
+                    <h4>Preprocessing</h4>
+                    <p>Resize 224x224 + Normalize</p>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step highlight">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h4>VGG16 CNN</h4>
+                    <p>Transfer Learning Base</p>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="5" rx="2"/>
+                            <rect x="2" y="11" width="20" height="5" rx="2"/>
+                            <rect x="2" y="19" width="20" height="2" rx="1"/>
+                        </svg>
+                    </div>
+                    <h4>Custom Dense</h4>
+                    <p>4 Classes + Softmax</p>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step output">
+                    <div class="step-number">5</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h4>Classification</h4>
+                    <p>Tumor Type Output</p>
+                </div>
+            </div>
+
+            <div class="tech-stack glass fade-in">
+                <h3>Technology Stack</h3>
+                <div class="tech-badges">
+                    <span class="tech-badge">Deep Learning</span>
+                    <span class="tech-badge">CNN</span>
+                    <span class="tech-badge">ANN</span>
+                    <span class="tech-badge highlight">VGG16</span>
+                    <span class="tech-badge">Keras</span>
+                    <span class="tech-badge">TensorFlow</span>
+                    <span class="tech-badge">OpenCV</span>
+                    <span class="tech-badge">Python</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Results</span>
+                <h2 class="section-title">Model Performance</h2>
+                <p class="section-description">
+                    Our VGG16-based model demonstrates exceptional performance 
+                    across all tumor classification categories.
+                </p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card glass fade-in">
+                    <div class="result-icon success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="result-value">
+                        <span class="counter" data-target="95.4">0</span>
+                        <span class="suffix">%</span>
+                    </div>
+                    <p class="result-label">Test Accuracy</p>
+                </div>
+
+                <div class="result-card glass fade-in">
+                    <div class="result-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M18 20V10M12 20V4M6 20v-6"/>
+                        </svg>
+                    </div>
+                    <div class="result-value">
+                        <span class="counter" data-target="0.12">0</span>
+                    </div>
+                    <p class="result-label">Validation Loss</p>
+                </div>
+
+                <div class="result-card glass fade-in">
+                    <div class="result-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </div>
+                    <div class="result-value">
+                        <span class="counter" data-target="394">0</span>
+                    </div>
+                    <p class="result-label">Test Images</p>
+                </div>
+            </div>
+
+            <div class="class-performance glass fade-in">
+                <h3>Per-Class Performance</h3>
+                <div class="performance-bars">
+                    <div class="perf-item">
+                        <div class="perf-header">
+                            <span class="perf-name">Glioma Tumor</span>
+                            <span class="perf-score">94%</span>
+                        </div>
+                        <div class="perf-bar">
+                            <div class="perf-progress glioma-color" data-width="94"></div>
+                        </div>
+                    </div>
+                    <div class="perf-item">
+                        <div class="perf-header">
+                            <span class="perf-name">Meningioma Tumor</span>
+                            <span class="perf-score">96%</span>
+                        </div>
+                        <div class="perf-bar">
+                            <div class="perf-progress meningioma-color" data-width="96"></div>
+                        </div>
+                    </div>
+                    <div class="perf-item">
+                        <div class="perf-header">
+                            <span class="perf-name">No Tumor</span>
+                            <span class="perf-score">97%</span>
+                        </div>
+                        <div class="perf-bar">
+                            <div class="perf-progress notumor-color" data-width="97"></div>
+                        </div>
+                    </div>
+                    <div class="perf-item">
+                        <div class="perf-header">
+                            <span class="perf-name">Pituitary Tumor</span>
+                            <span class="perf-score">95%</span>
+                        </div>
+                        <div class="perf-bar">
+                            <div class="perf-progress pituitary-color" data-width="95"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="confusion-matrix glass fade-in">
+                <h3>Confusion Matrix</h3>
+                <div class="matrix-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M3 9h18"/>
+                        <path d="M9 21V9"/>
+                        <circle cx="6" cy="6" r="1"/>
+                        <circle cx="12" cy="6" r="1"/>
+                        <circle cx="18" cy="6" r="1"/>
+                        <circle cx="6" cy="12" r="1"/>
+                        <circle cx="12" cy="12" r="1"/>
+                        <circle cx="18" cy="12" r="1"/>
+                        <circle cx="6" cy="18" r="1"/>
+                        <circle cx="12" cy="18" r="1"/>
+                        <circle cx="18" cy="18" r="1"/>
+                    </svg>
+                    <p>Confusion Matrix Visualization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-description">
+                    Three simple steps to get accurate brain tumor classification 
+                    from MRI scans using our AI system.
+                </p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step glass fade-in">
+                    <div class="step-badge">01</div>
+                    <div class="step-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>Upload MRI Scan</h3>
+                    <p>
+                        Upload a brain MRI scan image in standard formats (JPG, PNG). 
+                        The system accepts images of any standard resolution.
+                    </p>
+                </div>
+
+                <div class="process-connector">
+                    <svg viewBox="0 0 100 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M0 10h90M80 3l7 7-7 7" class="connector-arrow"/>
+                    </svg>
+                </div>
+
+                <div class="process-step glass fade-in">
+                    <div class="step-badge">02</div>
+                    <div class="step-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <path d="M3 9h1M3 15h1M20 9h1M20 15h1M9 3v1M15 3v1M9 20v1M15 20v1"/>
+                        </svg>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>
+                        Our VGG16 CNN model processes the image through 16 deep layers, 
+                        extracting features and patterns unique to each tumor type.
+                    </p>
+                </div>
+
+                <div class="process-connector">
+                    <svg viewBox="0 0 100 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M0 10h90M80 3l7 7-7 7" class="connector-arrow"/>
+                    </svg>
+                </div>
+
+                <div class="process-step glass fade-in">
+                    <div class="step-badge">03</div>
+                    <div class="step-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </div>
+                    <h3>Get Results</h3>
+                    <p>
+                        Receive instant classification results with confidence scores 
+                        for Glioma, Meningioma, Pituitary, or No Tumor detection.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Team</span>
+                <h2 class="section-title">Meet the Developer</h2>
+                <p class="section-description">
+                    Passionate about applying cutting-edge AI to solve real-world medical challenges.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card glass fade-in">
+                    <div class="team-avatar">
+                        <div class="avatar-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Mohamed Hossam</h3>
+                        <p class="team-role">AI & Machine Learning Developer</p>
+                        <p class="team-bio">
+                            Passionate about applying Deep Learning to solve real-world medical challenges. 
+                            Specializing in computer vision and neural network architectures for 
+                            healthcare applications.
+                        </p>
+                        <div class="team-contact">
+                            <p class="contact-email">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                mohamedhosamm81@gmail.com
+                            </p>
+                        </div>
+                        <div class="team-links">
+                            <a href="https://github.com/mohamedhosamm81-arch" target="_blank" 
+                               rel="noopener noreferrer" class="team-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </a>
+                            <a href="https://portfolio-liart-two-81.vercel.app/" target="_blank" 
+                               rel="noopener noreferrer" class="team-link" aria-label="Portfolio">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                                    <polyline points="13 2 13 9 20 9"/>
+                                </svg>
+                            </a>
+                            <a href="mailto:mohamedhosamm81@gmail.com" class="team-link" aria-label="Email">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Contact</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-description">
+                    Interested in collaborating or learning more about this project? 
+                    Reach out through any of these channels.
+                </p>
+            </div>
+
+            <div class="contact-card glass fade-in">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Let's Connect</h3>
+                        <p>
+                            Whether you have questions about the project, want to explore 
+                            collaboration opportunities, or are interested in AI applications 
+                            in healthcare, I'd love to hear from you.
+                        </p>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <span class="label">Email</span>
+                                    <a href="mailto:mohamedhosamm81@gmail.com">mohamedhosamm81@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <span class="label">GitHub</span>
+                                    <span>@mohamedhosamm81-arch</span>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                                        <polyline points="13 2 13 9 20 9"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <span class="label">Portfolio</span>
+                                    <span>portfolio-liart-two-81.vercel.app</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-actions">
+                        <a href="mailto:mohamedhosamm81@gmail.com" class="btn btn-primary btn-full">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            Send Email
+                        </a>
+                        <a href="https://github.com/mohamedhosamm81-arch" target="_blank" 
+                           rel="noopener noreferrer" class="btn btn-secondary btn-full">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            View GitHub
+                        </a>
+                        <a href="https://portfolio-liart-two-81.vercel.app/" target="_blank" 
+                           rel="noopener noreferrer" class="btn btn-outline btn-full">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                                <polyline points="13 2 13 9 20 9"/>
+                            </svg>
+                            Visit Portfolio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            <path d="M12 6v6l4 2"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span>Brain Tumor AI</span>
+                    </div>
+                    <p>Advancing medical diagnosis through artificial intelligence</p>
+                </div>
+                <div class="footer-nav">
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#dataset" class="footer-link">Dataset</a>
+                    <a href="#model" class="footer-link">Model</a>
+                    <a href="#results" class="footer-link">Results</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/mohamedhosamm81-arch" target="_blank" 
+                       rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="https://portfolio-liart-two-81.vercel.app/" target="_blank" 
+                       rel="noopener noreferrer" class="social-link" aria-label="Portfolio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                            <polyline points="13 2 13 9 20 9"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mohamed Hossam | Brain Tumor Classification Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
